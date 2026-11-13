@@ -1,2 +1,4 @@
 temp_answer
 *.o
+.presentation-build/
+output/
