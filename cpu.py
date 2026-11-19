@@ -131,10 +131,10 @@ class Y86Simulator:
             self.STAT = INS
             return 
         
-        if self.icode == I_HALT:
+        if self.icode == I_HALT and self.ifun == 0:
             self.STAT = HLT
             return 
-        elif self.icode in (I_NOP, I_RET):
+        elif self.icode in (I_NOP, I_RET) and self.ifun == 0:
             self.valP = self.PC + 1
             return
         elif self.icode == I_RRMOVQ:
