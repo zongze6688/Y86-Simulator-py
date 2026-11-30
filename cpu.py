@@ -137,13 +137,13 @@ class Y86Simulator:
         elif self.icode in (I_NOP, I_RET) and self.ifun == 0:
             self.valP = self.PC + 1
             return
-        elif self.icode == I_RRMOVQ:
+        elif self.icode == I_RRMOVQ and self.ifun == 0:
             rArB = self.read_mem(self.PC+1, 1)
             self.rA = rArB >> 4
             self.rB = rArB & 0x0F
             self.valP = self.PC + 2
             return 
-        elif self.icode in (I_IRMOVQ, I_RMMOVQ, I_MRMOVQ):
+        elif self.icode in (I_IRMOVQ, I_RMMOVQ, I_MRMOVQ) and self.ifun == 0:
             FrB = self.read_mem(self.PC+1, 1)
             self.rB = FrB & 0x0F
             self.rA = FrB >> 4
